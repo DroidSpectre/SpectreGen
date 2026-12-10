@@ -11,11 +11,14 @@ REPORTS = SYNTH / "reports"
 
 TOOL_CAP = 8000
 
+# Order matters: full PEM blocks first, then bare headers, then token shapes.
 _PATTERNS = [
+    (re.compile(r"-----BEGIN [^-]+PRIVATE KEY-----.*?-----END [^-]+PRIVATE KEY-----", re.S), "[REDACTED_PRIVATE_KEY]"),
+    (re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"), "[REDACTED_PRIVATE_KEY_HEADER]"),
+    (re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]+"), "[REDACTED_GITHUB_TOKEN]"),
     (re.compile(r"sk-[A-Za-z0-9_\-]{8,}"), "[REDACTED_API_KEY]"),
     (re.compile(r"(?i)\b(api[_-]?key|token|secret|password|authorization)\b\s*[:=]\s*\S+"), r"\1=[REDACTED]"),
     (re.compile(r"latchkey://pair\?[^\s\"']+"), "[REDACTED_PAIRING_LINK]"),
-    (re.compile(r"-----BEGIN [^-]+PRIVATE KEY-----.*?-----END [^-]+PRIVATE KEY-----", re.S), "[REDACTED_PRIVATE_KEY]"),
 ]
 
 def redact(text):
