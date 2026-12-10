@@ -1,0 +1,118 @@
+{
+  "counts": {
+    "trajectories": 68,
+    "chat": 68,
+    "toolcall": 8124,
+    "reasoning": 7289,
+    "codex_trajectories": 6
+  },
+  "sessions_total": 68,
+  "toolcall_dup_skipped": 10881,
+  "reasoning_dropped_empty": 191,
+  "reasoning_dropped_short": 5212,
+  "tool_output_capped_rows": 1035,
+  "session_tokens": {
+    "input": 186241956,
+    "output": 4320070,
+    "reasoning": 4052556,
+    "cache_read": 5117151372
+  },
+  "chat_est": {
+    "chars": 72214603,
+    "est_tokens_chars4": 18053650
+  },
+  "toolcall_est": {
+    "chars": 23504736,
+    "est_tokens_chars4": 5876184
+  },
+  "reasoning_est": {
+    "chars": 15262814,
+    "est_tokens_chars4": 3815703
+  },
+  "splits": {
+    "train": 54,
+    "val": 7,
+    "test": 7
+  },
+  "codex": [
+    {
+      "file": "rollout-2026-10-03T06-14-57-01a10066-c57a-7880-a578-e05db30b1303.jsonl",
+      "lines": 12,
+      "kinds": {
+        "session_meta": 1,
+        "event_msg": 6,
+        "response_item": 3,
+        "world_state": 1,
+        "turn_context": 1
+      },
+      "substantive": false,
+      "note": "stub (9-12 lines; setup only)"
+    },
+    {
+      "file": "rollout-2026-10-03T06-28-11-01a10072-e0b7-7d83-bbee-87e4fe060f4b.jsonl",
+      "lines": 9,
+      "kinds": {
+        "session_meta": 1,
+        "event_msg": 3,
+        "response_item": 3,
+        "world_state": 1,
+        "turn_context": 1
+      },
+      "substantive": false,
+      "note": "stub (9-12 lines; setup only)"
+    },
+    {
+      "file": "rollout-2026-10-20T23-05-45-01a15b90-4b3b-75b3-b965-f708da943938.jsonl",
+      "lines": 9,
+      "kinds": {
+        "session_meta": 1,
+        "event_msg": 3,
+        "response_item": 3,
+        "world_state": 1,
+        "turn_context": 1
+      },
+      "substantive": false,
+      "note": "stub (9-12 lines; setup only)"
+    },
+    {
+      "file": "rollout-2026-11-05T21-43-15-01a1adaa-81c0-74d2-bc75-f01ca6ef4130.jsonl",
+      "lines": 9,
+      "kinds": {
+        "session_meta": 1,
+        "event_msg": 3,
+        "response_item": 3,
+        "world_state": 1,
+        "turn_context": 1
+      },
+      "substantive": false,
+      "note": "stub (9-12 lines; setup only)"
+    },
+    {
+      "file": "rollout-2026-11-22T17-22-03-01a20447-7dfd-7222-9775-d09b88a232bb.jsonl",
+      "lines": 9,
+      "kinds": {
+        "session_meta": 1,
+        "event_msg": 3,
+        "response_item": 3,
+        "world_state": 1,
+        "turn_context": 1
+      },
+      "substantive": false,
+      "note": "stub (9-12 lines; setup only)"
+    },
+    {
+      "file": "rollout-2026-12-03T08-10-45-01a23af4-b478-7c73-9958-24d10d5b19be.jsonl",
+      "lines": 188,
+      "kinds": {
+        "session_meta": 1,
+        "event_msg": 80,
+        "response_item": 79,
+        "world_state": 1,
+        "turn_context": 3,
+        "token_usage_record": 24
+      },
+      "substantive": true,
+      "note": "substantive"
+    }
+  ]
+}

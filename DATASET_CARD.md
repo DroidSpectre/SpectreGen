@@ -12,16 +12,20 @@ tags:
 - tool-calling
 size_categories:
 - 10K<n<100K
-pretty_name: SpectreGen v1.0-Ember-synth
+pretty_name: SpectreGen v1.0-Ember
 configs:
 - config_name: synth
   data_files: dataset/chat.jsonl
-note: "chat.jsonl mixes splits in one file; use the per-row split field (see splits.json). train/val/test counts in stats.json."
+- config_name: raw
+  data_files: dataset-raw/chat.jsonl
+note: "chat files mix splits in one file; use per-row/per-session split fields (see splits.json files). Counts in stats.json files."
 ---
-# SpectreGen v1.0-Ember-synth — Dataset Card
+# SpectreGen v1.0-Ember — Dataset Card
 
-26250 chat SFT rows (20419 Alpaca canonical + 5831 toolcall trajectories)
-from DSv4Flash-seeded toolcall traces, PerGen v4, and Qwen3.5-0.8B PerGen v4.5
-Tier-2 replacements. Original toolcall splits respected; Alpaca split by
-instruction group. See README.md and docs/REPORT.md for full documentation.
+Whole-corpus Ember-batch release: synth subset (26250 chat rows: 20419 Alpaca
+canonical + 5831 toolcall trajectories from DSv4Flash seeds, PerGen v4, and
+Qwen3.5-0.8B PerGen v4.5 Tier-2 replacements) plus raw subset (68 OpenCode/Codex
+sessions processed into chat/trajectories/toolcall/reasoning views).
+Original toolcall splits respected; Alpaca split by instruction group; raw
+split by session. See README.md and docs/REPORT.md for full documentation.
 License: Apache-2.0 (this compilation); upstream terms preserved per source.

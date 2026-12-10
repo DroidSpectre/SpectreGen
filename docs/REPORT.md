@@ -1,20 +1,23 @@
-# SpectreGen v1.0-Ember: Synthetic Instruction & Tool-Use Corpus
+# SpectreGen v1.0-Ember: Instruction & Tool-Use Corpus (Synth + Raw)
 
-**Short ID:** `SGE-V1-synth` · **Release:** `SpectreGen-v1.0-Ember-synth` (tag `v1.0-Ember`)
+**Short IDs:** `SGE-V1-synth` · `SGE-V1-raw` · **Release:** `SpectreGen-v1.0-Ember` (tags `v1.0-Ember`, `v1.0-Ember-whole`)
 **Author:** Droid Spectre · **Construction batch:** Muse Ember 1.1 Free agent session (freeze/extract/dedup/split/validation)
 **License (this compilation):** Apache-2.0. Upstream terms preserved per source (see §7).
 
 ## Abstract
 
-We release the Ember-batch products derived from three synthetic sources: (i) deterministic
-toolcall trajectories (`opencode-toolcall-5k` + `toolcall-gapfill`, DSv4Flash-seeded),
-(ii) PerGen v4 instruction data (21,002 records after prior dedup/regeneration),
-and (iii) PerGen v4.5 Qwen-regenerated Tier-2 replacements (Qwen3.5-0.8B-IQ4_XS via
-llama.cpp on a Samsung S20 FE, no reasoning traces). The release contains **26,250 chat-form
-SFT rows** (`dataset/chat.jsonl`), **20,419 canonical Alpaca rows**, and **10,535 exploded
-toolcall rows**, with original toolcall splits respected and instruction-group splits for
-Alpaca. All processing is offline, deterministic (seeds 42/7), and reproducible from the
-bundled analyzer.
+We release the Ember-batch products for the whole v1.0 corpus. The synthetic subset derives
+from three sources: (i) deterministic toolcall trajectories (`opencode-toolcall-5k` +
+`toolcall-gapfill`, DSv4Flash-seeded), (ii) PerGen v4 instruction data (21,002 records
+after prior dedup/regeneration), and (iii) PerGen v4.5 Qwen-regenerated Tier-2 replacements
+(Qwen3.5-0.8B-IQ4_XS via llama.cpp on a Samsung S20 FE, no reasoning traces). The raw subset
+derives from frozen local OpenCode/Codex work logs (68 sessions, multi-model).
+Synth contains **26,250 chat-form SFT rows** (`dataset/chat.jsonl`), **20,419 canonical
+Alpaca rows**, and **10,535 exploded toolcall rows**. Raw contains **68 chat sessions**,
+68 trajectories, **8,124 toolcall rows**, and **7,289 reasoning traces** (`dataset-raw/`).
+Original toolcall splits are respected; Alpaca splits are instruction-grouped; raw splits
+are session-grouped. All processing is offline, deterministic (seeds 42/7), and
+reproducible from the bundled analyzers (`analyzer/`, `analyzer-raw/`).
 
 ## 1. Intended and out-of-scope uses
 
@@ -28,11 +31,27 @@ generated/synthetic and must be verified before deployment use).
 
 ## 2. Composition
 
+Synth views:
+
 | View | Rows | Chars | Est. tokens (chars/4) |
 |---|---:|---:|---:|
-| `chat.jsonl` (merged) | 26,250 | 25,538,628 | 6,384,657 |
-| `alpaca.jsonl` (canonical) | 20,419 | 17,789,369 | 4,447,342 |
-| `toolcall.jsonl` (exploded) | 10,535 | 1,105,364 | 276,341 |
+| `dataset/chat.jsonl` (merged) | 26,250 | 25,538,628 | 6,384,657 |
+| `dataset/alpaca.jsonl` (canonical) | 20,419 | 17,789,369 | 4,447,342 |
+| `dataset/toolcall.jsonl` (exploded) | 10,535 | 1,105,364 | 276,341 |
+
+Raw views (`dataset-raw/`; session counters are authoritative token totals, chars/4 for views):
+
+| View | Rows | Notes |
+|---|---:|---|
+| `chat.jsonl` | 68 sessions (37,024 msgs pre-topic in synth sense; raw: 902 user / 16,957 assistant) | ChatML + reasoning field |
+| `trajectories.jsonl` | 68 | Session-ordered parts, outputs hashed |
+| `toolcall.jsonl` | 8,124 | Deduped outputs, 8K cap (1,035 capped) |
+| `reasoning.jsonl` | 7,289 | ≥200 chars; 15,262,814 chars ≈ 3.8M tok |
+| `codex_trajectories.jsonl` | 6 | 1 substantive thread, 5 stubs |
+
+Raw session counters: input 186,241,956 · output 4,320,070 · reasoning 4,052,556 ·
+cache-read 5,117,151,372 (counters re-send context each step; unique text far smaller).
+Raw toolcall view: 23,504,736 chars ≈ 5.9M tok; chat view ≈ 72.2M chars ≈ 18.1M tok.
 
 By source (chat): `pergen_v4` 10,627 · `qwen_v45_tier2` 8,992 · `toolcall-5k` 4,753 ·
 `toolcall-gapfill` 1,078 · `qwen_anthro_responses` 800.
@@ -53,6 +72,10 @@ Difficulty (Alpaca): medium 12,501 · hard 5,088 · easy 2,018 · basic 613 · i
   (5,000 prompts + 800 responses). Manifest: avg response 1,260 chars, 0% boilerplate.
 - **Toolcall sets:** deterministic generation (`Random(42)`), stratified split (`Random(7)`),
   12 OpenCode-mirrored schemas, 8-rule validation gates.
+- **Raw logs:** frozen snapshot of local OpenCode SQLite stores (main 60 sessions +
+  October backup 8 sessions, disjoint IDs) and Codex rollouts (6 threads). Mock
+  `opencode-local.db` excluded; `event` replay table and `step-*` bodies dropped
+  (token sums retained).
 
 *Figure 2 (`docs/figures/fig2_funnel.svg`): PerGen funnel to Ember chat rows.*
 
@@ -75,6 +98,9 @@ Inputs were frozen via Latchkey RPC (same-device loopback) into a hashed snapsho
   0 rows truncated in exploded view).
 - **Redaction:** `sk-…`, pairing links, credential patterns, private keys replaced
   (verified 0 hits in released views).
+- **Raw views:** tool outputs deduped by SHA-256 (10,881 duplicates skipped), capped at
+  8,000 chars head/tail (errors verbatim); reasoning floor 200 chars dropped 5,212 short
+  + 191 empty traces. Splits are session-level 80/10/10 (54/7/7, seed 42).
 
 ## 5. Topics, behaviors, and balance
 
@@ -99,9 +125,11 @@ Subsets are materialized on demand (`analyzer/materialize_topic.py --topic X --s
 - **Alpaca:** instruction-group 80/10/10 (13,780 groups; train 16,443 / val 1,986 /
   test 1,990). Verified 0 groups span splits. Merged chat split totals:
   train 21,694 · val 1,986 · test 2,570.
-- **Cross-release note:** raw work-log views (`SGE-V1-raw`, separate local release) are
-  disjoint by construction (real sessions vs synthetic seeds); a future combined release
-  requires cross-source hash census before merging.
+- **Raw:** session-level 80/10/10 (54 train / 7 val / 7 test, seed 42); no session spans
+  splits (verified).
+- **Cross-subset note:** raw and synth subsets are disjoint by construction (real sessions
+  vs synthetic seeds) and shipped as separate directories with independent splits. A future
+  merged training mix still requires a cross-source hash census before concatenating.
 
 ## 7. Licensing and distribution
 
@@ -109,7 +137,8 @@ This repository's Ember-batch compilation is Apache-2.0. Upstream terms are pres
 toolcall sets CC-BY-4.0 (see frozen `DATASET_CARD.md`); PerGen upstream repo carries
 NOASSERTION — consult `DroidSpectre/PerGen` for its terms. Redistribution of upstream
 rows should honor those terms. Version tags are immutable: `v1.0-Ember` will never be
-reused for different bytes.
+reused for different bytes. The synth-only state is preserved at tag `v1.0-Ember`;
+the whole-corpus state is tagged `v1.0-Ember-whole`.
 
 ## 8. Limitations and bias
 
@@ -126,17 +155,21 @@ reused for different bytes.
 ## 9. QA
 
 Schema validation 0 errors · pair-hash uniqueness 20,419/20,419 · instruction-group
-leakage 0 · secret scan 0 · materializer verified (math/train 6,786; verify_loop 200;
-programming 91). Snapshot integrity via SHA-256 manifest (local archive).
+leakage 0 · session-split leakage 0 · secret scan 0 · materializer verified
+(math/train 6,786; verify_loop 200; programming 91). Snapshot integrity via SHA-256
+manifest (local archive); release integrity via `MANIFEST.sha256`.
 
 ## 10. Reproducibility
 
 ```sh
-python3 analyzer/synthetic_profile.py    # census from frozen snapshot
-python3 analyzer/synthetic_extract.py    # -> extracted/*.jsonl
+python3 analyzer/synthetic_profile.py    # synth census from frozen snapshot
+python3 analyzer/synthetic_extract.py    # -> extracted/*.jsonl (synth)
 python3 analyzer/synthetic_build.py      # -> dataset/*.jsonl
 python3 analyzer/build_topic_index.py    # -> dataset/topics/* + topic fields
 python3 analyzer/materialize_topic.py --list-topics
+python3 analyzer-raw/profile.py          # raw census from frozen snapshot
+python3 analyzer-raw/extract.py          # -> extracted/*.jsonl (raw)
+python3 analyzer-raw/build.py            # -> dataset-raw/*.jsonl
 ```
 
 ## References
