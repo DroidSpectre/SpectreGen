@@ -1,0 +1,50 @@
+{
+  "topics_named": [
+    "academic",
+    "anthropology",
+    "conversation",
+    "fine_arts",
+    "general_reasoning",
+    "language_comm",
+    "life_skills",
+    "math",
+    "programming",
+    "social",
+    "stem_science",
+    "tech_pro"
+  ],
+  "chat_rows": 26250,
+  "counts_by_topic": {
+    "math": 8542,
+    "toolcall": 5831,
+    "tech_pro": 1568,
+    "general_reasoning": 1475,
+    "stem_science": 1453,
+    "life_skills": 1352,
+    "fine_arts": 1333,
+    "language_comm": 1308,
+    "social": 1241,
+    "academic": 1087,
+    "anthropology": 806,
+    "conversation": 163,
+    "programming": 91
+  },
+  "tok_est_by_topic": {
+    "toolcall": 1460174,
+    "math": 1052892,
+    "tech_pro": 536845,
+    "fine_arts": 491997,
+    "life_skills": 461885,
+    "social": 454424,
+    "language_comm": 441938,
+    "stem_science": 422020,
+    "academic": 390834,
+    "anthropology": 388734,
+    "general_reasoning": 147701,
+    "conversation": 111961,
+    "programming": 13319
+  },
+  "unmapped_toolcall_codes": {},
+  "balance_policy": "natural_proportional",
+  "note": "toolcall rows carry topic=toolcall + behavior axis; alpaca rows carry 12-group topic. Index tok_est = len(messages JSON)//4."
+}

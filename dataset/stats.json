@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "chat": 26250,
+    "toolcall_exploded": 10535,
+    "alpaca": 20419
+  },
+  "alpaca_excluded": {
+    "phase_zero_quarantined": 170,
+    "pergen_tier2_superseded_by_qwen": 8993,
+    "prompt_only_anthro": 5000
+  },
+  "alpaca_pair_dups_skipped": 1213,
+  "toolcall_cross_content_dups_skipped": 369,
+  "toolcall_rows_in": 6200,
+  "alpaca_rows_in": 35795,
+  "by_source_chat": {
+    "toolcall-5k": 4753,
+    "toolcall-gapfill": 1078,
+    "pergen_v4": 10627,
+    "qwen_v45_tier2": 8992,
+    "qwen_anthro_responses": 800
+  },
+  "by_split_chat": {
+    "train": 21694,
+    "test": 2570,
+    "val": 1986
+  },
+  "chat_est": {
+    "chars": 25538628,
+    "est_tokens_chars4": 6384657
+  },
+  "toolcall_est": {
+    "chars": 1105364,
+    "est_tokens_chars4": 276341
+  },
+  "alpaca_est": {
+    "chars": 17789369,
+    "est_tokens_chars4": 4447342
+  },
+  "splits": {
+    "seed": 42,
+    "toolcall": {
+      "method": "original splits.jsonl respected (verified functional); content-hash dedup across 5k/gapfill",
+      "counts": {
+        "train": 5251,
+        "test": 580
+      },
+      "cross_content_dups_skipped": 369
+    },
+    "alpaca": {
+      "method": "instruction-group 80/10/10 (same normalized instruction in one split)",
+      "groups": 13780,
+      "counts": {
+        "train": 16443,
+        "test": 1990,
+        "val": 1986
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+behavior,rows
+single_call,2100
+multiturn,1200
+tool_choice,1000
+clarify,274
+error_recovery,220
+parallel,200
+verify_loop,200
+long_workflow,200
+deep_single_tool,140
+delegate_cost,120
+nocall,75
+refusal,56
+abstain,46

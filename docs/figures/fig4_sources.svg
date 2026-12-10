@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
+<style>text{font-family:DejaVu Sans,sans-serif;font-size:13px} .t{font-size:15px;font-weight:bold}</style>
+<text x="10" y="22" class="t">Chat rows by source</text>
+<text x="252" y="55" text-anchor="end">toolcall-5k</text>
+<rect x="260" y="40" width="245" height="18" fill="#3b82c4"/>
+<text x="511" y="55">4,753</text>
+<text x="252" y="89" text-anchor="end">toolcall-gapfill</text>
+<rect x="260" y="74" width="55" height="18" fill="#3b82c4"/>
+<text x="321" y="89">1,078</text>
+<text x="252" y="123" text-anchor="end">pergen_v4</text>
+<rect x="260" y="108" width="550" height="18" fill="#3b82c4"/>
+<text x="816" y="123">10,627</text>
+<text x="252" y="157" text-anchor="end">qwen_v45_tier2</text>
+<rect x="260" y="142" width="465" height="18" fill="#3b82c4"/>
+<text x="731" y="157">8,992</text>
+<text x="252" y="191" text-anchor="end">qwen_anthro_responses</text>
+<rect x="260" y="176" width="41" height="18" fill="#3b82c4"/>
+<text x="307" y="191">800</text>
+<text x="260" y="212" fill="#666">rows (log count labels)</text></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
+<style>text{font-family:DejaVu Sans,sans-serif;font-size:13px} .t{font-size:15px;font-weight:bold}</style>
+<text x="10" y="22" class="t">PerGen funnel + Ember chat rows</text>
+<text x="252" y="55" text-anchor="end">Raw PerGen (60,212)</text>
+<rect x="260" y="40" width="550" height="18" fill="#3b82c4"/>
+<text x="816" y="55">60,212</text>
+<text x="252" y="89" text-anchor="end">v2 dedup (21,042)</text>
+<rect x="260" y="74" width="192" height="18" fill="#3b82c4"/>
+<text x="458" y="89">21,042</text>
+<text x="252" y="123" text-anchor="end">v4 (21,002)</text>
+<rect x="260" y="108" width="191" height="18" fill="#3b82c4"/>
+<text x="457" y="123">21,002</text>
+<text x="252" y="157" text-anchor="end">Ember canonical alpaca</text>
+<rect x="260" y="142" width="186" height="18" fill="#3b82c4"/>
+<text x="452" y="157">20,419</text>
+<text x="252" y="191" text-anchor="end">Chat incl. toolcall</text>
+<rect x="260" y="176" width="239" height="18" fill="#3b82c4"/>
+<text x="505" y="191">26,250</text>
+<text x="260" y="212" fill="#666">rows (log count labels)</text></svg>

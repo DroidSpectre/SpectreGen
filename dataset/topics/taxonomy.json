@@ -1,0 +1,96 @@
+{
+  "version": "SGE-V1-topics-1",
+  "note": "Hierarchical: topic (coarse, for sampling/balancing) + file/category (leaf, untouched provenance). Toolcall behavior is a separate orthogonal axis qualified by source (codes collide across 5k/gapfill). Balance policy: natural/proportional (no downsampling in v1.0).",
+  "topics": {
+    "math": {
+      "description": "Arithmetic/algebra/geometry/probability/word-problem reasoning (PerGen math gold sets + Tier-1 math + math subcategories).",
+      "files": ["math_reasoning_10k_w_embedding.jsonl", "math_reasoning_5k_no_embedding.jsonl", "4-MATH.jsonl"],
+      "categories": ["mathematics", "foundational_arithmetic", "contextual_problems", "algebraic_reasoning", "systematic_solving", "basic_arithmetic", "step_by_step_solving", "algebraic_thinking", "word_problems", "probabilistic_thinking", "geometric_reasoning", "pattern_recognition", "conceptual_bridges", "probability_statistics", "logical_reasoning", "number_theory", "geometric_spatial", "pattern_mathematics", "logical_frameworks", "number_theory_deep"]
+    },
+    "stem_science": {
+      "description": "STEM associate-level (Qwen Tier-2) + general science Tier-1.",
+      "files": ["stem_associate_level_dataset_2500.jsonl", "5-SCIENCE.jsonl"],
+      "categories": ["stem", "science"]
+    },
+    "life_skills": {
+      "description": "Practical/life readiness (Qwen Tier-2).",
+      "files": ["practical_skills_life_readiness_3000.jsonl"],
+      "categories": ["practical_skills"]
+    },
+    "fine_arts": {
+      "description": "Fine arts & creative expression (Qwen Tier-2).",
+      "files": ["fine_arts_creative_expression_2750.jsonl"],
+      "categories": ["fine_arts"]
+    },
+    "social": {
+      "description": "Social studies & civics (Qwen Tier-2).",
+      "files": ["social_studies_and_civics_2500.jsonl"],
+      "categories": ["social_studies"]
+    },
+    "language_comm": {
+      "description": "Language communication (Qwen Tier-2) + chat/context communication Tier-1/4 files.",
+      "files": ["language_communication_2500.jsonl", "chat_communication_500.jsonl", "context_awareness_500.jsonl"],
+      "categories": ["language_communication", "context_awareness"]
+    },
+    "academic": {
+      "description": "Advanced high-school academic skills (Qwen Tier-2).",
+      "files": ["advanced_highschool_dataset_2500.jsonl"],
+      "categories": ["academic_skills", "educational"]
+    },
+    "tech_pro": {
+      "description": "Technology / professional / general-skills chats (Qwen Tier-2 three files).",
+      "files": ["alpaca_format_chat_1k.jsonl", "perp_alpaca_chat_1k_v2.jsonl", "PerGen-2-5k.jsonl"],
+      "categories": ["technology", "professional_skills", "general_skills", "professional"]
+    },
+    "anthropology": {
+      "description": "Cultural anthropology Qwen responses (800) + PerGen samples (6). Prompt-only instructions_5k excluded from training views.",
+      "files": ["responses_800.jsonl", "cultural_anthropology_samples.jsonl"],
+      "categories": ["cultural_anthropology"]
+    },
+    "general_reasoning": {
+      "description": "General knowledge, common sense, critical thinking, reasoning, creativity, emotional intelligence, literature, business communication. Literature grouped here per approved recommendation.",
+      "files": ["1-Common_Sense_World_Facts_1k.jsonl", "2-Chat_Communication_1k.jsonl", "3-GENERAL_KNOWLEDGE.jsonl", "6-REASONING.jsonl", "7-Critical_Thinking_Problem_Solving_1k.jsonl", "8-LITERATURE.jsonl", "9-Creative_Innovation_1k.jsonl", "10-Emotional_Intelligence_1k.jsonl"],
+      "categories": ["common_sense", "business_communication", "general_knowledge", "reasoning", "critical_thinking", "literature", "creativity", "emotional_intelligence", "general"]
+    },
+    "programming": {
+      "description": "Python / C++ / Java-Android Tier-4 generated examples. Thin (91 rows) — flagged, not dropped.",
+      "files": ["python_500.jsonl", "c_cpp_500.jsonl", "java_android_500.jsonl"],
+      "categories": ["python_programming", "c++_programming", "java_programming"]
+    },
+    "conversation": {
+      "description": "Multi-turn dialogue files (Tier-3 restructured + Tier-5 replacements). Audit: heavy template reuse — see README. Conversation-type subcategories (professional/personal/therapeutic/customer_service/general) roll into this group via file rule.",
+      "files": ["multi_turn_chat_5k.jsonl", "mature_comm_skills_1k.jsonl", "simulated_conversations_1500.jsonl", "synthetic_multi_turn_chat_500.jsonl"],
+      "categories": ["professional", "personal", "therapeutic", "customer_service", "general"]
+    }
+  },
+  "topic_rules_order": [
+    "programming files first (python_500/c_cpp_500/java_android_500) — file rule beats category overlap",
+    "conversation files (multi_turn/mature/simulated/synthetic) — file rule beats category overlap (e.g. professional/general)",
+    "anthropology files (responses_800/cultural_anthropology_samples)",
+    "math files (math_reasoning_*/4-MATH) — file rule",
+    "remaining Qwen Tier-2 files by file",
+    "remaining Tier-1 files by file",
+    "fallback: category map above; unmapped -> general_reasoning (flagged in stats)"
+  ],
+  "toolcall_behaviors": {
+    "toolcall-5k:S": "single_call",
+    "toolcall-5k:C": "tool_choice",
+    "toolcall-5k:M": "multiturn",
+    "toolcall-5k:P": "parallel",
+    "toolcall-5k:N": "nocall",
+    "toolcall-5k:F": "clarify",
+    "toolcall-5k:E": "error_recovery",
+    "toolcall-gapfill:S": "deep_single_tool",
+    "toolcall-gapfill:T": "long_workflow",
+    "toolcall-gapfill:P": "parallel",
+    "toolcall-gapfill:E": "error_recovery",
+    "toolcall-gapfill:V": "verify_loop",
+    "toolcall-gapfill:D": "delegate_cost",
+    "toolcall-gapfill:R": "refusal",
+    "toolcall-gapfill:N": "abstain",
+    "toolcall-gapfill:F": "clarify"
+  },
+  "toolcall_behavior_notes": "Codes collide across sources (S/P/E/N/F redefined in gapfill). Always qualify by source. Legend from frozen DATASET_CARD.md (5k) and DATASET_CARD2.md/GUIDE2.md (gapfill) in training_data_DSv4Flash.zip.",
+  "balance_policy": "natural_proportional",
+  "balance_note": "v1.0 preserves natural distribution (math ~43% of alpaca). No downsampling/upsampling applied; materializer supports filtered subsets on demand."
+}

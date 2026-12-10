@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="482" viewBox="0 0 900 482">
+<style>text{font-family:DejaVu Sans,sans-serif;font-size:13px} .t{font-size:15px;font-weight:bold}</style>
+<text x="10" y="22" class="t">Toolcall rows by behavior</text>
+<text x="252" y="55" text-anchor="end">single_call</text>
+<rect x="260" y="40" width="550" height="18" fill="#3b82c4"/>
+<text x="816" y="55">2,100</text>
+<text x="252" y="89" text-anchor="end">multiturn</text>
+<rect x="260" y="74" width="314" height="18" fill="#3b82c4"/>
+<text x="580" y="89">1,200</text>
+<text x="252" y="123" text-anchor="end">tool_choice</text>
+<rect x="260" y="108" width="261" height="18" fill="#3b82c4"/>
+<text x="527" y="123">1,000</text>
+<text x="252" y="157" text-anchor="end">clarify</text>
+<rect x="260" y="142" width="71" height="18" fill="#3b82c4"/>
+<text x="337" y="157">274</text>
+<text x="252" y="191" text-anchor="end">error_recovery</text>
+<rect x="260" y="176" width="57" height="18" fill="#3b82c4"/>
+<text x="323" y="191">220</text>
+<text x="252" y="225" text-anchor="end">parallel</text>
+<rect x="260" y="210" width="52" height="18" fill="#3b82c4"/>
+<text x="318" y="225">200</text>
+<text x="252" y="259" text-anchor="end">verify_loop</text>
+<rect x="260" y="244" width="52" height="18" fill="#3b82c4"/>
+<text x="318" y="259">200</text>
+<text x="252" y="293" text-anchor="end">long_workflow</text>
+<rect x="260" y="278" width="52" height="18" fill="#3b82c4"/>
+<text x="318" y="293">200</text>
+<text x="252" y="327" text-anchor="end">deep_single_tool</text>
+<rect x="260" y="312" width="36" height="18" fill="#3b82c4"/>
+<text x="302" y="327">140</text>
+<text x="252" y="361" text-anchor="end">delegate_cost</text>
+<rect x="260" y="346" width="31" height="18" fill="#3b82c4"/>
+<text x="297" y="361">120</text>
+<text x="252" y="395" text-anchor="end">nocall</text>
+<rect x="260" y="380" width="19" height="18" fill="#3b82c4"/>
+<text x="285" y="395">75</text>
+<text x="252" y="429" text-anchor="end">refusal</text>
+<rect x="260" y="414" width="14" height="18" fill="#3b82c4"/>
+<text x="280" y="429">56</text>
+<text x="252" y="463" text-anchor="end">abstain</text>
+<rect x="260" y="448" width="12" height="18" fill="#3b82c4"/>
+<text x="278" y="463">46</text>
+<text x="260" y="474" fill="#666">rows (log count labels)</text></svg>

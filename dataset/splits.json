@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "toolcall": {
+    "method": "original splits.jsonl respected (verified functional); content-hash dedup across 5k/gapfill",
+    "counts": {
+      "train": 5251,
+      "test": 580
+    },
+    "cross_content_dups_skipped": 369
+  },
+  "alpaca": {
+    "method": "instruction-group 80/10/10 (same normalized instruction in one split)",
+    "groups": 13780,
+    "counts": {
+      "train": 16443,
+      "test": 1990,
+      "val": 1986
+    }
+  }
+}
