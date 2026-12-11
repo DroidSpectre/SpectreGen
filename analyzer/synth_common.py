@@ -19,6 +19,10 @@ _PATTERNS = [
     (re.compile(r"sk-[A-Za-z0-9_\-]{8,}"), "[REDACTED_API_KEY]"),
     (re.compile(r"(?i)\b(api[_-]?key|token|secret|password|authorization)\b\s*[:=]\s*\S+"), r"\1=[REDACTED]"),
     (re.compile(r"latchkey://pair\?[^\s\"']+"), "[REDACTED_PAIRING_LINK]"),
+    # Personal email addresses (hardline, Dec 2026): transcripts embed git
+    # Author:/committer lines verbatim; any x@y.z shape is scrubbed except
+    # the GitHub noreply relay domain (public-by-design identity).
+    (re.compile(r"[A-Za-z0-9._%+\-]+@(?!(?:[A-Za-z0-9-]+\.)*users\.noreply\.github\.com\b|[A-Za-z0-9-]+\.noreply\.github\.com\b)(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}"), "[REDACTED_EMAIL]"),
 ]
 
 def redact(text):
